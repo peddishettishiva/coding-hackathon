@@ -1,0 +1,298 @@
+openapi: 3.0.3
+
+info:
+  title: Inventory Search Management API
+  description: >
+    Inventory Search API allows users to search inventories using
+    optional filter criteria. All search parameters are optional and
+    are evaluated using AND conditions.
+  version: 1.0.0
+
+  contact:
+    name: Inventory Platform Team
+    email: peddishettishiva@gmail.com
+
+servers:
+  - url: http://localhost:8080
+    description: Local Development
+
+tags:
+  - name: Inventory Search
+    description: Inventory Search Operations
+
+paths:
+  /api/v1/inventories/search:
+    post:
+      tags:
+        - Inventory Search
+
+      summary: Search inventories
+
+      description: >
+        Returns inventories matching the provided filter criteria.
+        All filters are optional and combined using AND conditions.
+        If request body is empty, all inventories are returned.
+
+      operationId: searchInventories
+
+      requestBody:
+        required: false
+
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InventorySearchRequest'
+
+            examples:
+
+              emptyRequest:
+                summary: Get all inventories
+                value: {}
+
+              searchById:
+                summary: Search by Inventory Id
+                value:
+                  id: 1
+
+              searchByCategory:
+                summary: Search by Category
+                value:
+                  category: Laptop
+
+              searchByLocation:
+                summary: Search by Location
+                value:
+                  location: Chennai
+
+              searchByMultipleFilters:
+                summary: Search by Multiple Filters
+                value:
+                  category: Laptop
+                  seller: Dell Store
+                  location: Chennai
+                  stock: 10
+
+      responses:
+
+        '200':
+          description: Inventories retrieved successfully
+
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventorySearchResponse'
+
+              examples:
+                success:
+                  value:
+                    timestamp: "2026-06-06T10:30:00Z"
+                    status: SUCCESS
+                    totalRecords: 1
+                    data:
+                      - id: 1
+                        name: Dell Latitude 7440
+                        category: Laptop
+                        subCategory: Business Laptop
+                        manufacturingDate: "2025-01-15"
+                        expiryDate: "2028-01-15"
+                        specification: Intel i7,16GB RAM,512GB SSD
+                        price: 85000.00
+                        stock: 25
+                        model: LAT7440
+                        seller: Dell Store
+                        location: Chennai
+
+        '400':
+          description: Validation Error
+
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+              examples:
+                validationError:
+                  value:
+                    timestamp: "2026-06-06T10:30:00Z"
+                    status: FAILED
+                    error: Validation Failed
+                    message: Invalid Request
+                    details:
+                      - Id must be greater than 0
+
+        '500':
+          description: Internal Server Error
+
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+              examples:
+                serverError:
+                  value:
+                    timestamp: "2026-06-06T10:30:00Z"
+                    status: FAILED
+                    error: Internal Server Error
+                    message: Unexpected error occurred
+                    details: []
+
+components:
+
+  schemas:
+
+    InventorySearchRequest:
+      type: object
+
+      properties:
+
+        id:
+          type: integer
+          format: int64
+          example: 1
+
+        name:
+          type: string
+          example: Dell Latitude 7440
+
+        category:
+          type: string
+          example: Laptop
+
+        subCategory:
+          type: string
+          example: Business Laptop
+
+        manufacturingDate:
+          type: string
+          format: date
+          example: "2025-01-15"
+
+        expiryDate:
+          type: string
+          format: date
+          example: "2028-01-15"
+
+        specification:
+          type: string
+          example: Intel i7
+
+        price:
+          type: number
+          format: double
+          example: 85000.00
+
+        stock:
+          type: integer
+          example: 25
+
+        model:
+          type: string
+          example: LAT7440
+
+        seller:
+          type: string
+          example: Dell Store
+
+        location:
+          type: string
+          example: Chennai
+
+    Inventory:
+      type: object
+
+      properties:
+
+        id:
+          type: integer
+          format: int64
+
+        name:
+          type: string
+
+        category:
+          type: string
+
+        subCategory:
+          type: string
+
+        manufacturingDate:
+          type: string
+          format: date
+
+        expiryDate:
+          type: string
+          format: date
+
+        specification:
+          type: string
+
+        price:
+          type: number
+          format: double
+
+        stock:
+          type: integer
+
+        model:
+          type: string
+
+        seller:
+          type: string
+
+        location:
+          type: string
+
+    InventorySearchResponse:
+      type: object
+
+      properties:
+
+        timestamp:
+          type: string
+          format: date-time
+
+        status:
+          type: string
+          example: SUCCESS
+
+        totalRecords:
+          type: integer
+          example: 1
+
+        data:
+          type: array
+
+          items:
+            $ref: '#/components/schemas/Inventory'
+
+    ErrorResponse:
+      type: object
+
+      properties:
+
+        timestamp:
+          type: string
+          format: date-time
+
+        status:
+          type: string
+          example: FAILED
+
+        error:
+          type: string
+
+        message:
+          type: string
+
+        details:
+          type: array
+
+          items:
+            type: string
+
+security: []
+
+externalDocs:
+  description: API Documentation
+  url: https://api.company.com/docs

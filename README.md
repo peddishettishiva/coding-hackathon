@@ -34,18 +34,18 @@ No matching inventory	    Return empty list
 
 
 CREATE TABLE inventory_table (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(255),
-    category VARCHAR(100),
-    sub_category VARCHAR(100),
-    manufacturing_date DATE,
-    expiry_date DATE,
-    specification VARCHAR(500),
-    price DECIMAL(15,2),
-    stock INT,
-    model VARCHAR(100),
-    seller VARCHAR(255),
-    location VARCHAR(255)
+id BIGINT AUTO_INCREMENT PRIMARY KEY,
+name VARCHAR(255),
+category VARCHAR(100),
+sub_category VARCHAR(100),
+manufacturing_date DATE,
+expiry_date DATE,
+specification VARCHAR(500),
+price DECIMAL(15,2),
+stock INT,
+model VARCHAR(100),
+seller VARCHAR(255),
+location VARCHAR(255)
 );
 
 
@@ -71,9 +71,3 @@ VALUES
 ('Logitech MX Master 3S','Accessories','Mouse','2025-05-01','2030-05-01','Wireless Mouse',9500.00,75,'MX3S','Logitech Store','Chennai'),
 
 ('Apple Magic Keyboard','Accessories','Keyboard','2025-04-15','2030-04-15','Wireless Keyboard',12000.00,50,'MK2025','Apple Premium Reseller','Mumbai');
-
-
-
-
-
-
